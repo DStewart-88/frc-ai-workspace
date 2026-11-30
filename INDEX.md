@@ -36,7 +36,9 @@ One line per doc. Update in the same commit as any doc that's added or changes s
 
 ## Analyses
 
-None yet.
+| Doc | Status | What it is |
+|---|---|---|
+| `analyses/cd-digest/` | reference | One name-free summary per Chief Delphi digest run (topics, checked findings, Team 88 items). Not listed one by one. |
 
 ## Skills
 

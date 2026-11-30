@@ -22,6 +22,12 @@ Evidence: analyses/... or archive/2026/...
 
 Keep `Status` honest. In 2026 several decisions were agreed and never shipped, and nothing recorded the gap.
 
+## 2026-11-29 · CD digests attribute posts but never rate people; name-free summaries go in the repo
+Status: applied (cd-digest skill; first summary `analyses/cd-digest/2026-11-28.md`)
+Why: Doug's opinions of posters should shape what gets read, but they shouldn't appear anywhere others can read them. Digests may be shared with the team, and this repo is public. Claims stay attributed (name and team number) in the digest Doc only. The repo summaries let Project chats search past findings.
+Rejected: a contributor section in the digest; committing full digests
+Evidence: 2027 Project chat, 2026-11-29
+
 ## 2026-11-29 · Chief Delphi digest runs on a schedule as a commentable Claude Doc
 Status: applied (skill `.claude/skills/cd-digest/`; two scheduled tasks: weekly on Saturday mornings May–Dec, every other morning Jan–Apr)
 Why: CD has a lot of useful technical content buried under repeated and off-topic threads. In the Nov 21–28 test, 4 of the 5 threads worth reading ranked 8th to 19th by likes (CD top.json, 2026-11-28). Doug's comments on each digest tune the next one.
