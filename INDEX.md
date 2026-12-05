@@ -38,6 +38,7 @@ One line per doc. Update in the same commit as any doc that's added or changes s
 
 | Doc | Status | What it is |
 |---|---|---|
+| `analyses/2026-12-05-3476-systemcore-port.md` | reference | What porting a 2026 robot to Systemcore took, from 3476's roboRIO vs Systemcore code: renames, DS/controller layouts, dashboards, CAN layout, logging, brownout, and a port checklist with failure symptoms |
 | `analyses/cd-digest/` | reference | One name-free summary per Chief Delphi digest run (topics, checked findings, Team 88 items). Not listed one by one. |
 
 ## Skills

@@ -94,6 +94,8 @@ The changelog says Alpha 7 "updated hardware support (brownout…)". Our 2026 he
 
 ## Links
 
+- A worked port from roboRIO to Systemcore (3476's 2026 robot), with what changed and a checklist: `analyses/2026-12-05-3476-systemcore-port.md`
+
 - New for 2027 (changelog): https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html
 - Removed features: https://docs.wpilib.org/en/latest/docs/yearly-overview/removed-features.html
 - Telemetry migration from 2026: https://github.com/wpilibsuite/allwpilib/blob/main/telemetry/doc/telemetry.md#migration-from-wpilib-2026
