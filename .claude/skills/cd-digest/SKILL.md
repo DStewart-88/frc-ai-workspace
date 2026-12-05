@@ -30,22 +30,24 @@ Follow `CLAUDE.md` in DStewart-88/frc-ai-workspace.
 
 ## 1. Collect
 
-Use WebFetch on CD's public JSON, **one request at a time**: CD rate-limits parallel fetches. If the shell can reach `www.chiefdelphi.com` (test once with curl), pull the same JSON with a script instead, since raw text beats summaries.
+**Find threads with web search, then fetch only the links it returns.** In a scheduled run, WebFetch opens a link without asking only when the link came from the person or from a search in that run. A link the run builds itself (CD's `top.json`, or `search.json` with a date filter) asks for approval, and nobody is there to give it. That failed the 2026-12-05 run. The shell can't reach CD either: the proxy blocks it.
 
 - **Window:** from the previous digest's date to now. In season (Jan–Apr) that's about 2 days; otherwise about 7.
-- **Popular:** `https://www.chiefdelphi.com/top.json?period=weekly`. Every topic gets: id, slug, title, posts, views, likes, category, created date. Keep the topics active in the window.
-- **Followed contributors:** `https://www.chiefdelphi.com/search.json?q=%40<username>%20after%3A<YYYY-MM-DD>` for each username.
-- **Keywords:** `search.json?q=<keyword>%20after%3A<YYYY-MM-DD>` for each keyword. This catches quiet threads that the top list misses.
+- **Search:** WebSearch with `allowed_domains: ["chiefdelphi.com"]`. Run one search per keyword line in the tuning doc, one for each followed contributor's name, and a few general ones ("Chief Delphi <this week's month and year>", the season's game name in season). Keep the thread links (`/t/<slug>/<id>`) and their titles.
+- **Popular list (optional):** if the task prompt gives the `top.json` link word for word, fetch it once. If it asks for approval or fails, skip it and say so under "How this run worked". Never build other JSON links.
+- **Fetching:** use WebFetch **one request at a time**, because CD rate-limits parallel requests. Fetch only the exact URLs that search returned (or the prompt gave). Don't add `.json`, `?page=`, or post numbers to them. If a later page you need wasn't returned, note it as a gap.
+- Search results can lag new posts by a few days. Check each thread's latest post date, and keep threads with posts in the window. A thread that is new to the digest but slightly older than the window is fine; mark it "late".
 - Drop any topic already covered in the previous digest unless it has new substance since. Say so in one line.
 
 ## 2. Choose what to read
 
-Read about 10–15 threads in full (`/t/<id>.json`). Choose them in this order:
+Read about 10–15 threads in full, using the thread links from step 1. Choose them in this order:
 
 1. Threads with a followed contributor's post, or a keyword match.
 2. Topics weighted More or Keep.
 3. Technical or strategy threads with real content. Likes help less than you'd think: the test run found 4 of its 5 picks at 8th to 19th by likes.
 4. Skip Drop topics. Give Less topics one line.
+5. Fetch failures: if a fetch asks for approval or fails, don't retry it or route around it. Skip it, list it under "How this run worked", and move on. Only if nothing can be fetched at all is CD "unreachable".
 
 For each thread read, record: the claims, with numbers and units; who made them, with team and role; where people disagree, and which side the thread favored; and links to the specific posts.
 

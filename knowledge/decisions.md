@@ -1,7 +1,7 @@
 ---
 title: Decision log
 status: current
-date: 2026-11-27
+date: 2026-12-05
 source: sessions with Doug
 superseded_by:
 ---
@@ -21,6 +21,13 @@ Evidence: analyses/... or archive/2026/...
 ```
 
 Keep `Status` honest. In 2026 several decisions were agreed and never shipped, and nothing recorded the gap.
+
+## 2026-12-05 · CD digest finds threads by web search, not CD's JSON API
+Status: applied (cd-digest skill, this commit; both digest scheduled tasks' prompts updated the same day)
+Why: the 2026-12-05 scheduled run made no digest. Unattended, WebFetch opens only links that came from the person or from a search in that run; the run's own `top.json` and `search.json` links asked for approval that nobody could give. The proxy also blocks the shell from CD (403). A test the same day: a CD thread link returned by a domain-limited search fetched with no prompt.
+Rejected: an approval setting (both tasks already approve automatically, and this check is separate); building JSON links by hand.
+Cost: no weekly likes/views list unless the prompt's fixed `top.json` link gets through; search can lag new threads by a few days.
+Evidence: 2027 Project chat, 2026-12-05
 
 ## 2026-11-29 · CD digests attribute posts but never rate people; name-free summaries go in the repo
 Status: applied (cd-digest skill; first summary `analyses/cd-digest/2026-11-28.md`)
